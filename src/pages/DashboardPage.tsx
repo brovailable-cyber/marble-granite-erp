@@ -4,7 +4,7 @@ import { fetchDashboardData } from '@/lib/data';
 import { fmtMoney, fmtDate, monthLabel } from '@/lib/format';
 import {
   TrendingUp, TrendingDown, Wallet, ArrowDownLeft, ArrowUpRight,
-  Users, ShoppingCart, Receipt, HardHat, Mic, Clock, Award, Truck,
+  Users, ShoppingCart, Receipt, HardHat, Mic, Clock, Award, Truck, Plus,
 } from 'lucide-react';
 
 interface DashboardData {
@@ -23,7 +23,7 @@ interface DashboardData {
   topSuppliers: [string, number][];
 }
 
-export function DashboardPage({ onVoiceClick }: { onVoiceClick: () => void }) {
+export function DashboardPage({ onVoiceClick, onNewSale }: { onVoiceClick: () => void; onNewSale?: () => void }) {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -64,10 +64,16 @@ export function DashboardPage({ onVoiceClick }: { onVoiceClick: () => void }) {
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
         </div>
-        <Button onClick={onVoiceClick} size="lg" className="shadow-lg shadow-brand-600/30">
-          <Mic className="w-5 h-5" />
-          Quick Voice Entry
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" onClick={onNewSale} size="lg">
+            <Plus className="w-5 h-5" />
+            New Sale
+          </Button>
+          <Button onClick={onVoiceClick} size="lg" className="shadow-lg shadow-brand-600/30">
+            <Mic className="w-5 h-5" />
+            Quick Voice Entry
+          </Button>
+        </div>
       </div>
 
       {/* KPI Cards */}

@@ -60,7 +60,7 @@ function AppContent() {
         {searchQuery ? (
           <SearchPage query={searchQuery} onNavigate={handleNavigate} />
         ) : page === 'dashboard' ? (
-          <DashboardPage key={refreshKey} onVoiceClick={() => setVoiceOpen(true)} />
+          <DashboardPage key={refreshKey} onVoiceClick={() => setVoiceOpen(true)} onNewSale={() => handleNavigate('customers')} />
         ) : page === 'customers' ? (
           <CustomersPage key={refreshKey} />
         ) : page === 'purchases' ? (
